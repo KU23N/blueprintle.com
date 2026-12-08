@@ -1,0 +1,16 @@
+{
+  "name": "Blueprintle — Book a Ride",
+  "short_name": "Blueprintle",
+  "description": "Book luxury chauffeur service in Miami & Fort Lauderdale with Blueprintle Service LLC.",
+  "start_url": "/booking.html",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#081226",
+  "theme_color": "#081226",
+  "icons": [
+    { "src": "/images/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/images/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/images/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
