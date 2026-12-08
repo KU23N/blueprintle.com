@@ -8,6 +8,13 @@
     <link rel="icon" href="data:," />
     <title>Limo &amp; Black Car Service in Miami | Private Chauffeur — Blueprintle</title>
   <link rel="canonical" href="https://blueprintle.com/">
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="theme-color" content="#081226" />
+    <link rel="apple-touch-icon" href="/images/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Blueprintle" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -759,5 +766,92 @@
       })();
     </script>
 <script data-goatcounter="https://blueprintleservice.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+    <!-- Add to Home Screen -->
+    <style>
+      #a2hs-bar{ position:fixed; left:12px; right:12px; bottom:12px; z-index:9998; display:none;
+        align-items:center; gap:12px; padding:12px 14px; border-radius:14px;
+        background:#0b1a33; border:1px solid rgba(200,164,93,.45); color:#e9e4d6;
+        box-shadow:0 10px 30px rgba(0,0,0,.5); font-family:"Manrope",-apple-system,"Segoe UI",sans-serif; }
+      #a2hs-bar.show{ display:flex; }
+      #a2hs-bar img{ width:42px; height:42px; border-radius:10px; flex:0 0 auto; }
+      #a2hs-bar .a2hs-text{ flex:1 1 auto; min-width:0; }
+      #a2hs-bar .a2hs-title{ font-weight:800; font-size:15px; line-height:1.25; }
+      #a2hs-bar .a2hs-sub{ font-size:12.5px; color:#a7b0c2; line-height:1.35; }
+      #a2hs-add{ flex:0 0 auto; background:#c8a45d; color:#081226; border:0; border-radius:10px;
+        font-weight:800; font-size:14px; padding:10px 14px; cursor:pointer; }
+      #a2hs-close{ flex:0 0 auto; background:none; border:0; color:#a7b0c2; font-size:20px;
+        line-height:1; padding:4px 6px; cursor:pointer; }
+      #a2hs-ios{ position:fixed; inset:0; z-index:9999; display:none; align-items:flex-end;
+        background:rgba(3,6,12,.72); }
+      #a2hs-ios.show{ display:flex; }
+      #a2hs-ios .a2hs-card{ width:100%; background:#0b1a33; color:#e9e4d6; border-top:1px solid rgba(200,164,93,.45);
+        border-radius:18px 18px 0 0; padding:22px 20px 30px; font-family:"Manrope",-apple-system,"Segoe UI",sans-serif; }
+      #a2hs-ios h3{ margin:0 0 10px; font-size:17px; }
+      #a2hs-ios ol{ margin:0 0 16px; padding-left:20px; font-size:14.5px; line-height:1.7; color:#e9e4d6; }
+      #a2hs-ios .a2hs-done{ width:100%; background:#c8a45d; color:#081226; border:0; border-radius:10px;
+        font-weight:800; font-size:15px; padding:12px; cursor:pointer; }
+    </style>
+    <div id="a2hs-bar" role="dialog" aria-label="Add Blueprintle to your home screen">
+      <img src="/images/icon-192.png" alt="" />
+      <div class="a2hs-text">
+        <div class="a2hs-title">Book faster next time</div>
+        <div class="a2hs-sub">Add Blueprintle to your home screen</div>
+      </div>
+      <button id="a2hs-add" type="button">Add</button>
+      <button id="a2hs-close" type="button" aria-label="Dismiss">&times;</button>
+    </div>
+    <div id="a2hs-ios" role="dialog" aria-label="How to add Blueprintle to your home screen">
+      <div class="a2hs-card">
+        <h3>Add Blueprintle to your Home Screen</h3>
+        <ol>
+          <li>Tap the <strong>Share</strong> button in Safari's toolbar</li>
+          <li>Scroll down and tap <strong>Add to Home Screen</strong></li>
+          <li>Tap <strong>Add</strong> — Blueprintle will appear on your home screen</li>
+        </ol>
+        <button class="a2hs-done" id="a2hs-ios-done" type="button">Got it</button>
+      </div>
+    </div>
+    <script>
+      (function () {
+        var bar = document.getElementById('a2hs-bar');
+        var iosSheet = document.getElementById('a2hs-ios');
+        var deferredPrompt = null;
+        var DISMISS_KEY = 'bp_a2hs_dismissed';
+        function dismissed() {
+          try {
+            var t = parseInt(localStorage.getItem(DISMISS_KEY) || '0', 10);
+            return t && (Date.now() - t) < 30 * 24 * 60 * 60 * 1000;
+          } catch (e) { return false; }
+        }
+        function dismiss() {
+          bar.classList.remove('show');
+          iosSheet.classList.remove('show');
+          try { localStorage.setItem(DISMISS_KEY, String(Date.now())); } catch (e) {}
+        }
+        var isStandalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
+        if (isStandalone || dismissed()) return;
+        var ua = window.navigator.userAgent;
+        var isIOS = /iphone|ipad|ipod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+        var isSafari = isIOS && /safari/i.test(ua) && !/crios|fxios|edgios/i.test(ua);
+        window.addEventListener('beforeinstallprompt', function (e) {
+          e.preventDefault();
+          deferredPrompt = e;
+          bar.classList.add('show');
+        });
+        if (isSafari) { bar.classList.add('show'); }
+        document.getElementById('a2hs-add').addEventListener('click', function () {
+          if (deferredPrompt) {
+            deferredPrompt.prompt();
+            deferredPrompt.userChoice.then(function () { deferredPrompt = null; dismiss(); });
+          } else if (isIOS) {
+            iosSheet.classList.add('show');
+          }
+        });
+        document.getElementById('a2hs-close').addEventListener('click', dismiss);
+        document.getElementById('a2hs-ios-done').addEventListener('click', dismiss);
+        iosSheet.addEventListener('click', function (e) { if (e.target === iosSheet) iosSheet.classList.remove('show'); });
+        window.addEventListener('appinstalled', dismiss);
+      })();
+    </script>
   </body>
 </html>
