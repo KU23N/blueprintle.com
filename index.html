@@ -18,8 +18,9 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "LocalBusiness",
+    "@type": "LimousineService",
     "name": "Blueprintle Service LLC",
+    "image": "https://blueprintle.com/images/embedded/index-1.webp",
     "url": "https://blueprintle.com/",
     "telephone": "+1-561-601-8721",
     "email": "info@blueprintle.com",
@@ -56,6 +57,46 @@
       "https://www.facebook.com/profile.php?id=61596696235657"
     ]
   }
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is flight tracking included?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Live arrival monitoring on all airport pickups; chauffeur adjusts for early or delayed flights."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What complimentary wait time is included?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "45 minutes for domestic arrivals, 60 minutes for international arrivals, and 15 minutes for point-to-point pickups."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the cancellation policy?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Complimentary changes or cancellation up to 24 hours before pickup (peak event dates confirmed at booking)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How is pricing confirmed?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Published hourly rates and flat-rate airport/transfer quotes confirmed before your trip."
+      }
+    }
+  ]
+}
   </script>
     <meta name="description" content="Limo service, black car service and private chauffeurs in Miami &amp; Fort Lauderdale. Hourly charters, airport transfers, live dispatch. Call +1 (561) 601-8721." />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -432,6 +473,89 @@
       .form-sent.err{ border-color:rgba(232,120,120,.55); color:#f2c1c1; }
       .form-actions .btn[disabled]{ opacity:.55; cursor:wait; transform:none; }
 
+      .trust-strip{ border-block:1px solid var(--line-soft); background:var(--navy-900); padding:.95rem 0; }
+      .trust-in{ display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:.35rem 0; }
+      .trust-in span{
+        display:inline-flex; align-items:center; color:var(--ivory);
+        font-size:.74rem; font-weight:800; letter-spacing:.14em; text-transform:uppercase;
+      }
+      .trust-in span:not(:last-child)::after{
+        content:""; width:4px; height:4px; border-radius:50%; background:var(--gold); margin:0 .9rem; flex:none;
+      }
+      .instant{ padding:2.6rem 0 0; }
+      .iq-panel{
+        display:grid; grid-template-columns:1.05fr .95fr; gap:2rem; align-items:center;
+        background:linear-gradient(180deg, #0c1c36, #081226);
+        border:1px solid var(--line); border-radius:var(--radius);
+        padding:1.7rem 1.8rem; box-shadow:0 24px 50px rgba(0,0,0,.28);
+      }
+      .iq-copy .sec-tag{ margin-bottom:.75rem; }
+      .iq-copy h2{ font-size:clamp(1.8rem, 3vw, 2.45rem); margin-bottom:.55rem; }
+      .iq-copy p{ color:var(--muted); margin:0; }
+      .iq-fallbacks{ margin-top:.95rem !important; font-size:.95rem; }
+      .iq-fallbacks a{ color:var(--gold-soft); font-weight:700; text-decoration:none; border-bottom:1px solid var(--gold-dim); }
+      .iq-fallbacks a:hover{ color:var(--ivory); }
+      .iq-fields{ display:grid; gap:.85rem; }
+      .iq-field{ display:flex; flex-direction:column; gap:.4rem; }
+      .iq-field span{ font-size:.7rem; font-weight:800; letter-spacing:.2em; text-transform:uppercase; color:var(--muted); }
+      .iq-field select{
+        background:var(--navy-950); border:1px solid var(--line-soft); border-radius:8px; color:var(--ivory);
+        font-family:var(--font-body); font-size:1rem; font-weight:600; letter-spacing:0; text-transform:none;
+        padding:.75rem .9rem; width:100%; min-height:3rem;
+      }
+      .iq-field select:focus{ outline:2px solid var(--gold-dim); border-color:var(--gold); }
+      .iq-fields .btn{ width:100%; }
+      .iq-stage{ margin-top:1.2rem; scroll-margin-bottom:110px; }
+      .iq-picked{ color:var(--muted); margin:0 0 .75rem; font-size:.95rem; }
+      #iqFrame iframe{
+        width:100%; height:min(720px, 78vh); border:0; border-radius:12px; background:#081226;
+        box-shadow:0 18px 40px rgba(0,0,0,.35);
+      }
+      .policies{ padding-top:3.6rem; }
+      .policy-grid{ display:grid; grid-template-columns:repeat(4, 1fr); gap:1rem; }
+      .policy-card{
+        border:1px solid var(--line-soft); border-top:2px solid var(--gold);
+        background:rgba(255,255,255,.02); padding:1.3rem 1.15rem 1.35rem; height:100%;
+      }
+      .policy-card h3{
+        font-family:var(--font-display); font-weight:400; font-size:1.28rem; color:var(--ivory);
+        margin:0 0 .5rem; letter-spacing:.01em;
+      }
+      .policy-card p{ margin:0; color:var(--muted); font-size:.95rem; }
+      .faq{ padding-top:2.2rem; }
+      .faq-list{ display:grid; grid-template-columns:1fr 1fr; gap:1rem 1.6rem; }
+      .faq-item{ border-top:1px solid var(--line-soft); padding-top:.9rem; }
+      .faq-item h3{ font-family:var(--font-body); font-weight:700; font-size:1.02rem; color:var(--ivory); margin:0 0 .4rem; }
+      .faq-item p{ margin:0; color:var(--muted); font-size:.96rem; }
+      .areas-more a.am-city{ text-decoration:none; }
+      .areas-more a.am-city:hover{ color:var(--gold-soft); }
+      .sec-head a{ color:var(--gold-soft); text-decoration:none; border-bottom:1px solid var(--gold-dim); }
+      .sec-head a:hover{ color:var(--ivory); }
+      .crumbs{ display:flex; flex-wrap:wrap; gap:.35rem .55rem; align-items:center; margin:0 0 1rem; font-size:.75rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); }
+      .crumbs a{ color:var(--gold-soft); text-decoration:none; }
+      .crumbs a:hover{ color:var(--ivory); }
+      .photo-row{ display:grid; grid-template-columns:1.35fr 1fr; gap:1rem; margin-top:2rem; }
+      .photo-row figure{ margin:0; }
+      .photo-row img{ width:100%; height:100%; object-fit:cover; aspect-ratio:16/10; border-radius:var(--radius); }
+      .photo-row figcaption{ color:var(--muted-2); font-size:.82rem; margin-top:.45rem; }
+      .prose a{ color:var(--gold-soft); text-decoration:none; border-bottom:1px solid var(--gold-dim); }
+      .prose a:hover{ color:var(--ivory); }
+      @media (max-width: 1020px){
+        .policy-grid{ grid-template-columns:1fr 1fr; }
+        .iq-panel{ grid-template-columns:1fr; }
+      }
+      @media (max-width: 640px){
+        .trust-in{ justify-content:flex-start; }
+        .trust-in span{ flex:1 1 100%; letter-spacing:.08em; font-size:.7rem; padding:.28rem 0; }
+        .trust-in span::after{ display:none; }
+        .trust-in span::before{ content:""; width:16px; height:1px; background:var(--gold); margin-right:.6rem; flex:none; }
+        .policy-grid, .faq-list, .photo-row{ grid-template-columns:1fr; }
+        .instant{ padding-top:1.7rem; }
+        .iq-panel{ padding:1.2rem 1.05rem 1.15rem; }
+        .iq-fields .btn{ letter-spacing:.08em; font-size:.72rem; padding-left:.7rem; padding-right:.7rem; white-space:nowrap; }
+        .policies{ padding-top:2.4rem; }
+      }
+
     </style>
   
   </head>
@@ -507,6 +631,109 @@
         </div>
       </div>
     </div>
+
+<!-- ================= TRUST ================= -->
+    <div class="trust-strip" aria-label="Verified service facts">
+      <div class="wrap trust-in">
+        <span>24/7 Live Dispatch</span>
+        <span>Published Hourly Rates</span>
+        <span>Real Miami Fleet</span>
+        <span>Live Chauffeur Tracking</span>
+        <span>Flight Tracking Included</span>
+      </div>
+    </div>
+
+<!-- ================= INSTANT QUOTE ================= -->
+    <section class="instant" id="instant-quote">
+      <div class="wrap">
+        <form class="iq-panel" id="iqForm" action="/booking.html" method="get">
+          <div class="iq-copy">
+            <p class="sec-tag">Instant Quote</p>
+            <h2>Reserve without weighing the page down.</h2>
+            <p>Choose a service and a vehicle, then open live booking. The reservation window is not loaded with this page — it starts only when you ask for it.</p>
+            <p class="iq-fallbacks"><a href="/booking.html">Booking page</a> · <a href="https://wa.me/15616018721" target="_blank" rel="noopener">WhatsApp</a></p>
+          </div>
+          <div class="iq-fields">
+            <label class="iq-field"><span>Service Type</span>
+              <select id="iqService" name="service">
+                <option>Airport Transfer</option>
+                <option>Point-to-Point</option>
+                <option>Hourly Charter</option>
+              </select>
+            </label>
+            <label class="iq-field"><span>Vehicle preference</span>
+              <select id="iqVehicle" name="vehicle">
+                <option>Escalade ESV</option>
+                <option>Passenger Sprinter</option>
+                <option>VIP Sprinter</option>
+              </select>
+            </label>
+            <button class="btn btn-gold" type="submit" id="iqOpen" aria-expanded="false" aria-controls="iqWidget">Open Instant Quote &amp; Booking</button>
+          </div>
+        </form>
+        <div class="iq-stage" id="iqWidget" hidden>
+          <p class="iq-picked" id="iqPicked"></p>
+          <div id="iqFrame"></div>
+        </div>
+      </div>
+    </section>
+
+<!-- ================= SERVICE POLICIES ================= -->
+    <section class="policies" id="policies">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <p class="sec-tag">Service Policies</p>
+          <h2>What's included.</h2>
+          <p>The same four standards on every Blueprintle booking — airport, hourly, or point-to-point. Hourly rates are published on the <a href="fleet.html">fleet page</a>.</p>
+        </div>
+        <div class="policy-grid reveal">
+          <article class="policy-card">
+            <h3>Flight Tracking Included</h3>
+            <p>Live arrival monitoring on all airport pickups; chauffeur adjusts for early or delayed flights.</p>
+          </article>
+          <article class="policy-card">
+            <h3>Complimentary Wait Time</h3>
+            <p>45 minutes for domestic arrivals, 60 minutes for international arrivals, and 15 minutes for point-to-point pickups.</p>
+          </article>
+          <article class="policy-card">
+            <h3>Flexible Cancellation</h3>
+            <p>Complimentary changes or cancellation up to 24 hours before pickup (peak event dates confirmed at booking).</p>
+          </article>
+          <article class="policy-card">
+            <h3>Transparent Upfront Pricing</h3>
+            <p>Published hourly rates and flat-rate airport/transfer quotes confirmed before your trip.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+<!-- ================= FAQ ================= -->
+    <section class="faq" id="faq">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <p class="sec-tag">Questions</p>
+          <h2>Straight answers.</h2>
+        </div>
+        <div class="faq-list reveal">
+          <article class="faq-item">
+            <h3>Is flight tracking included?</h3>
+            <p>Live arrival monitoring on all airport pickups; chauffeur adjusts for early or delayed flights.</p>
+          </article>
+          <article class="faq-item">
+            <h3>What complimentary wait time is included?</h3>
+            <p>45 minutes for domestic arrivals, 60 minutes for international arrivals, and 15 minutes for point-to-point pickups.</p>
+          </article>
+          <article class="faq-item">
+            <h3>What is the cancellation policy?</h3>
+            <p>Complimentary changes or cancellation up to 24 hours before pickup (peak event dates confirmed at booking).</p>
+          </article>
+          <article class="faq-item">
+            <h3>How is pricing confirmed?</h3>
+            <p>Published hourly rates and flat-rate airport/transfer quotes confirmed before your trip.</p>
+          </article>
+        </div>
+      </div>
+    </section>
 
 <!-- ================= THE TRIO ================= -->
     <section class="trio" id="standard">
@@ -675,6 +902,14 @@
           <span class="am-city">Naples</span>
           <span class="am-note">— and multi-city movements nationwide on request.</span>
         </div>
+        <div class="areas-more reveal">
+          <span class="am-label">Specialty</span>
+          <a class="am-city" href="private-aviation-fbo-miami.html">Private Aviation &amp; FBO</a>
+          <a class="am-city" href="fort-lauderdale-airport-car-service.html">FLL &amp; PBI</a>
+          <a class="am-city" href="cruise-port-car-service-miami.html">Cruise Ports</a>
+          <a class="am-city" href="miami-events-limo-service.html">Events</a>
+          <a class="am-city" href="art-basel-limo-service.html">Art Basel</a>
+        </div>
       </div>
     </section>
 
@@ -763,6 +998,33 @@
         } else {
           document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in'); });
         }
+      })();
+    </script>
+    <script>
+      (function () {
+        var form = document.getElementById('iqForm');
+        var openBtn = document.getElementById('iqOpen');
+        var widget = document.getElementById('iqWidget');
+        var frameHost = document.getElementById('iqFrame');
+        var picked = document.getElementById('iqPicked');
+        if (!form || !frameHost) return;
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var service = document.getElementById('iqService').value;
+          var vehicle = document.getElementById('iqVehicle').value;
+          picked.textContent = service + ' · ' + vehicle + '. Confirm both inside the booking window.';
+          if (!frameHost.querySelector('iframe')) {
+            var iframe = document.createElement('iframe');
+            iframe.title = 'Blueprintle instant quote and booking';
+            iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+            iframe.setAttribute('allow', 'payment');
+            iframe.src = 'https://book.mylimobiz.com/v4/blueprintle';
+            frameHost.appendChild(iframe);
+          }
+          widget.hidden = false;
+          openBtn.setAttribute('aria-expanded', 'true');
+          widget.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
       })();
     </script>
 <script data-goatcounter="https://blueprintleservice.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
