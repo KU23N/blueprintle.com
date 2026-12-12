@@ -5,7 +5,11 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="dark" />
-    <link rel="icon" href="data:," />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" type="image/png" href="/images/favicon-32.png" sizes="32x32" />
+    <link rel="icon" type="image/png" href="/images/favicon-48.png" sizes="48x48" />
+    <link rel="icon" type="image/png" href="/images/favicon-16.png" sizes="16x16" />
     <title>Limo &amp; Black Car Service in Miami | Private Chauffeur — Blueprintle</title>
   <link rel="canonical" href="https://blueprintle.com/">
     <link rel="manifest" href="/manifest.webmanifest" />
@@ -58,6 +62,19 @@
   }
   </script>
     <meta name="description" content="Limo service, black car service and private chauffeurs in Miami &amp; Fort Lauderdale. Hourly charters, airport transfers, live dispatch. Call +1 (561) 601-8721." />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Blueprintle" />
+    <meta property="og:title" content="Limo &amp; Black Car Service in Miami | Private Chauffeur — Blueprintle" />
+    <meta property="og:description" content="Limo service, black car service and private chauffeurs in Miami &amp; Fort Lauderdale. Hourly charters, airport transfers, live dispatch. Call +1 (561) 601-8721." />
+    <meta property="og:url" content="https://blueprintle.com/" />
+    <meta property="og:image" content="https://blueprintle.com/images/og-blueprintle.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Blueprintle — luxury limo, black car and private chauffeur service in Miami and Fort Lauderdale" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Limo &amp; Black Car Service in Miami | Private Chauffeur — Blueprintle" />
+    <meta name="twitter:description" content="Limo service, black car service and private chauffeurs in Miami &amp; Fort Lauderdale. Hourly charters, airport transfers, live dispatch. Call +1 (561) 601-8721." />
+    <meta name="twitter:image" content="https://blueprintle.com/images/og-blueprintle.jpg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -151,8 +168,9 @@
       .hero-in{ position:relative; z-index:2; padding:9.5rem 0 3.2rem; max-width:760px; }
       .hero-loc{ display:flex; align-items:center; gap:.8rem; font-size:.74rem; font-weight:800; letter-spacing:.34em; text-transform:uppercase; color:var(--gold-soft); margin:0 0 1.4rem; }
       .hero-loc::before{ content:""; width:44px; height:1px; background:var(--gold); }
-      .hero h1{ font-family:var(--font-display); font-weight:400; font-size:clamp(2.7rem, 6.4vw, 4.9rem); line-height:1.06; color:var(--ivory); margin:0 0 1.4rem; }
-      .hero h1 em{ font-style:normal; color:var(--gold); }
+      .hero h1{ font-family:var(--font-display); font-weight:400; font-size:clamp(1.45rem, 2.55vw, 2.2rem); line-height:1.22; letter-spacing:.012em; color:var(--ivory); margin:0 0 .8rem; max-width:18em; }
+      .hero .hero-tagline{ font-family:var(--font-display); font-weight:400; font-size:clamp(2.55rem, 6vw, 4.75rem); line-height:1.06; color:var(--ivory); margin:0 0 1.35rem; }
+      .hero .hero-tagline em{ font-style:normal; color:var(--gold); }
       .hero p.lede{ font-size:1.13rem; color:#d8dcea; max-width:34rem; margin:0 0 2.2rem; }
       .hero-ctas{ display:flex; flex-wrap:wrap; gap:.9rem; }
       .hero-facts{
@@ -185,7 +203,7 @@
       .sec-head.center .sec-tag{ justify-content:center; }
       .sec-tag::before{ content:""; width:34px; height:1px; background:var(--gold); }
       .sec-head.center .sec-tag::after{ content:""; width:34px; height:1px; background:var(--gold); }
-      h2{ font-family:var(--font-display); font-weight:400; font-size:clamp(2rem, 4vw, 3rem); line-height:1.14; color:var(--ivory); margin:0 0 1rem; }
+      h1, h2{ font-family:var(--font-display); font-weight:400; font-size:clamp(2rem, 4vw, 3rem); line-height:1.14; color:var(--ivory); margin:0 0 1rem; }
       .sec-head p{ color:var(--muted); margin:0; font-size:1.05rem; }
 
       /* ---------- Trio (signature) ---------- */
@@ -440,12 +458,12 @@
 <!-- ================= HEADER ================= -->
     <header id="siteHeader">
       <div class="wrap header-in">
-        <a class="wordmark" href="index.html" aria-label="Blueprintle home">
+        <a class="wordmark" href="/" aria-label="Blueprintle home">
           <span class="wm-name">BLUE<b>PRINTLE</b></span>
           <span class="wm-sub">Service LLC</span>
         </a>
         <nav class="main" aria-label="Main">
-          <a href="index.html" class="active" aria-current="page">Home</a>
+          <a href="/" class="active" aria-current="page">Home</a>
           <a href="services.html">Services</a>
           <a href="fleet.html">Fleet</a>
           <a href="booking.html">Booking</a>
@@ -466,7 +484,7 @@
       </div>
       <div class="mobile-nav" id="mobileNav">
         <div class="wrap">
-          <a href="index.html" class="active" aria-current="page">Home</a>
+          <a href="/" class="active" aria-current="page">Home</a>
           <a href="services.html">Services</a>
           <a href="fleet.html">Fleet</a>
           <a href="booking.html">Booking</a>
@@ -483,11 +501,12 @@
       <div class="hero-bg"><img src="images/embedded/index-1.webp" width="1920" height="918" fetchpriority="high" alt="Black Cadillac Escalade waiting beside a private jet on the tarmac at night, with a suited agent standing by" /></div>
       <div class="wrap hero-in">
         <p class="hero-loc">Limo &amp; Black Car Service · Miami · Fort Lauderdale · Palm Beach</p>
-        <h1>The ride is only<br />half the <em>job.</em></h1>
+        <h1>Miami &amp; Fort Lauderdale luxury limo, black car &amp; private chauffeur service</h1>
+        <p class="hero-tagline">The ride is only<br />half the <em>job.</em></p>
         <p class="lede">Blueprintle puts a professional chauffeur at the wheel, a protection specialist at your side, and a live dispatch desk behind both of them — one coordinated team for every mile you move.</p>
         <div class="hero-ctas">
           <a class="btn btn-gold" href="booking.html">Request a Quote</a>
-          <a class="btn btn-ghost" href="index.html#areas">Service Areas</a>
+          <a class="btn btn-ghost" href="/#areas">Service Areas</a>
         </div>
       </div>
       <div class="wrap">
@@ -683,7 +702,7 @@
       <div class="wrap">
         <div class="footer-grid">
           <div>
-            <a class="wordmark" href="index.html" style="text-decoration:none;">
+            <a class="wordmark" href="/" style="text-decoration:none;">
               <span class="wm-name">BLUE<b>PRINTLE</b></span>
               <span class="wm-sub">Service LLC</span>
             </a>
@@ -691,7 +710,7 @@
           </div>
           <div>
             <h4>Explore</h4>
-            <a href="index.html">Home</a>
+            <a href="/">Home</a>
             <a href="services.html">Services</a>
             <a href="fleet.html">Fleet &amp; Rates</a>
             <a href="booking.html">Booking</a>
@@ -768,11 +787,23 @@
 <script data-goatcounter="https://blueprintleservice.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
     <!-- Add to Home Screen -->
     <style>
-      #a2hs-bar{ position:fixed; left:12px; right:12px; bottom:12px; z-index:9998; display:none;
+      #a2hs-bar{ position:fixed; z-index:50; display:none;
         align-items:center; gap:12px; padding:12px 14px; border-radius:14px;
         background:#0b1a33; border:1px solid rgba(200,164,93,.45); color:#e9e4d6;
-        box-shadow:0 10px 30px rgba(0,0,0,.5); font-family:"Manrope",-apple-system,"Segoe UI",sans-serif; }
+        box-shadow:0 12px 28px rgba(0,0,0,.45); font-family:"Manrope",-apple-system,"Segoe UI",sans-serif;
+        left:auto; right:28px; width:min(400px, calc(100vw - 56px));
+        bottom:180px; }
       #a2hs-bar.show{ display:flex; }
+      /* Phone: tuck the prompt under the fixed header, and push the page down
+         so it cannot cover hero buttons or the sticky dispatch bar. */
+      @media (max-width: 640px){
+        #a2hs-bar{
+          left:12px; right:12px; width:auto;
+          top:78px; bottom:auto;
+        }
+        body.a2hs-open .hero-in{ padding-top:var(--a2hs-offset, 12.5rem); }
+        body.a2hs-open .page-top{ padding-top:var(--a2hs-offset, 12.5rem); }
+      }
       #a2hs-bar img{ width:42px; height:42px; border-radius:10px; flex:0 0 auto; }
       #a2hs-bar .a2hs-text{ flex:1 1 auto; min-width:0; }
       #a2hs-bar .a2hs-title{ font-weight:800; font-size:15px; line-height:1.25; }
@@ -785,7 +816,7 @@
         background:rgba(3,6,12,.72); }
       #a2hs-ios.show{ display:flex; }
       #a2hs-ios .a2hs-card{ width:100%; background:#0b1a33; color:#e9e4d6; border-top:1px solid rgba(200,164,93,.45);
-        border-radius:18px 18px 0 0; padding:22px 20px 30px; font-family:"Manrope",-apple-system,"Segoe UI",sans-serif; }
+        border-radius:18px 18px 0 0; padding:22px 20px calc(28px + env(safe-area-inset-bottom, 0px)); font-family:"Manrope",-apple-system,"Segoe UI",sans-serif; }
       #a2hs-ios h3{ margin:0 0 10px; font-size:17px; }
       #a2hs-ios ol{ margin:0 0 16px; padding-left:20px; font-size:14.5px; line-height:1.7; color:#e9e4d6; }
       #a2hs-ios .a2hs-done{ width:100%; background:#c8a45d; color:#081226; border:0; border-radius:10px;
@@ -826,7 +857,81 @@
         function dismiss() {
           bar.classList.remove('show');
           iosSheet.classList.remove('show');
+          bar.style.bottom = '';
+          bar.style.left = '';
+          bar.style.right = '';
+          bar.style.top = '';
+          bar.style.width = '';
+          document.body.classList.remove('a2hs-open');
+          document.documentElement.style.removeProperty('--a2hs-offset');
           try { localStorage.setItem(DISMISS_KEY, String(Date.now())); } catch (e) {}
+        }
+        function overlaps(a, b) {
+          if (!a || !b || a.width < 1 || b.width < 1) return false;
+          return !(a.right <= b.left + 1 || a.left >= b.right - 1 || a.bottom <= b.top + 1 || a.top >= b.bottom - 1);
+        }
+        /* Desktop home: card sits above the hero buttons and the facts strip.
+           Desktop booking: lower-left gutter, clear of the reservation form.
+           Phone: directly under the header; page padding keeps every CTA clear. */
+        function place() {
+          if (!bar.classList.contains('show')) return;
+          var mobile = window.matchMedia('(max-width: 640px)').matches;
+          document.body.classList.add('a2hs-open');
+          if (mobile) {
+            var header = document.getElementById('siteHeader');
+            var top = (header ? Math.round(header.getBoundingClientRect().bottom) : 72) + 10;
+            bar.style.top = top + 'px';
+            bar.style.bottom = 'auto';
+            bar.style.left = '';
+            bar.style.right = '';
+            bar.style.width = '';
+            document.documentElement.style.setProperty('--a2hs-offset', (top + bar.offsetHeight + 16) + 'px');
+            return;
+          }
+          document.documentElement.style.removeProperty('--a2hs-offset');
+          bar.style.top = 'auto';
+          var facts = document.querySelector('.hero-facts');
+          if (!facts) {
+            bar.style.bottom = '24px';
+            bar.style.right = 'auto';
+            bar.style.left = '28px';
+            bar.style.width = '';
+            return;
+          }
+          bar.style.left = 'auto';
+          bar.style.right = '28px';
+          bar.style.width = '';
+          var vh = window.innerHeight || document.documentElement.clientHeight;
+          var ctas = document.querySelector('.hero-ctas');
+          var factsTop = facts.getBoundingClientRect().top;
+          var lift = 24;
+          if (ctas) lift = Math.max(lift, Math.round(vh - ctas.getBoundingClientRect().top + 16));
+          if (factsTop < vh) lift = Math.max(lift, Math.round(vh - factsTop + 18));
+          var maxLift = Math.round(vh - bar.offsetHeight - 96);
+          if (maxLift < 24) maxLift = 24;
+          bar.style.bottom = Math.max(24, Math.min(lift, maxLift)) + 'px';
+          var guards = ['.hero-ctas', '.hero-tagline', 'h1', '.hero p.lede'];
+          for (var n = 0; n < 6; n++) {
+            var br = bar.getBoundingClientRect();
+            var blockTop = null;
+            for (var i = 0; i < guards.length; i++) {
+              var el = document.querySelector(guards[i]);
+              if (!el) continue;
+              var gr = el.getBoundingClientRect();
+              if (overlaps(br, gr) && (blockTop === null || gr.top < blockTop)) blockTop = gr.top;
+            }
+            if (blockTop === null) break;
+            var bump = Math.round(vh - blockTop + 16);
+            if (bump <= parseFloat(bar.style.bottom) + 1 || bump > maxLift) {
+              if (bump > maxLift) bar.style.bottom = maxLift + 'px';
+              break;
+            }
+            bar.style.bottom = bump + 'px';
+          }
+        }
+        function reveal() {
+          bar.classList.add("show");
+          place();
         }
         var isStandalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
         if (isStandalone || dismissed()) return;
@@ -836,9 +941,9 @@
         window.addEventListener('beforeinstallprompt', function (e) {
           e.preventDefault();
           deferredPrompt = e;
-          bar.classList.add('show');
+          reveal();
         });
-        if (isSafari) { bar.classList.add('show'); }
+        if (isSafari) { reveal(); }
         document.getElementById('a2hs-add').addEventListener('click', function () {
           if (deferredPrompt) {
             deferredPrompt.prompt();
@@ -850,6 +955,8 @@
         document.getElementById('a2hs-close').addEventListener('click', dismiss);
         document.getElementById('a2hs-ios-done').addEventListener('click', dismiss);
         iosSheet.addEventListener('click', function (e) { if (e.target === iosSheet) iosSheet.classList.remove('show'); });
+        window.addEventListener('resize', place);
+        window.addEventListener('scroll', place, { passive: true });
         window.addEventListener('appinstalled', dismiss);
       })();
     </script>
