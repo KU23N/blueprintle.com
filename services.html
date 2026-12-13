@@ -392,6 +392,88 @@
       .form-sent.err{ border-color:rgba(232,120,120,.55); color:#f2c1c1; }
       .form-actions .btn[disabled]{ opacity:.55; cursor:wait; transform:none; }
 
+      .trust-strip{ border-block:1px solid var(--line-soft); background:var(--navy-900); padding:.95rem 0; }
+      .trust-in{ display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:.35rem 0; }
+      .trust-in span{
+        display:inline-flex; align-items:center; color:var(--ivory);
+        font-size:.74rem; font-weight:800; letter-spacing:.14em; text-transform:uppercase;
+      }
+      .trust-in span:not(:last-child)::after{
+        content:""; width:4px; height:4px; border-radius:50%; background:var(--gold); margin:0 .9rem; flex:none;
+      }
+      .instant{ padding:2.6rem 0 0; }
+      .iq-panel{
+        display:grid; grid-template-columns:1.05fr .95fr; gap:2rem; align-items:center;
+        background:linear-gradient(180deg, #0c1c36, #081226);
+        border:1px solid var(--line); border-radius:var(--radius);
+        padding:1.7rem 1.8rem; box-shadow:0 24px 50px rgba(0,0,0,.28);
+      }
+      .iq-copy .sec-tag{ margin-bottom:.75rem; }
+      .iq-copy h2{ font-size:clamp(1.8rem, 3vw, 2.45rem); margin-bottom:.55rem; }
+      .iq-copy p{ color:var(--muted); margin:0; }
+      .iq-fallbacks{ margin-top:.95rem !important; font-size:.95rem; }
+      .iq-fallbacks a{ color:var(--gold-soft); font-weight:700; text-decoration:none; border-bottom:1px solid var(--gold-dim); }
+      .iq-fallbacks a:hover{ color:var(--ivory); }
+      .iq-fields{ display:grid; gap:.85rem; }
+      .iq-field{ display:flex; flex-direction:column; gap:.4rem; }
+      .iq-field span{ font-size:.7rem; font-weight:800; letter-spacing:.2em; text-transform:uppercase; color:var(--muted); }
+      .iq-field select{
+        background:var(--navy-950); border:1px solid var(--line-soft); border-radius:8px; color:var(--ivory);
+        font-family:var(--font-body); font-size:1rem; font-weight:600; letter-spacing:0; text-transform:none;
+        padding:.75rem .9rem; width:100%; min-height:3rem;
+      }
+      .iq-field select:focus{ outline:2px solid var(--gold-dim); border-color:var(--gold); }
+      .iq-fields .btn{ width:100%; }
+      .iq-stage{ margin-top:1.2rem; scroll-margin-bottom:110px; }
+      .iq-picked{ color:var(--muted); margin:0 0 .75rem; font-size:.95rem; }
+      #iqFrame iframe{
+        width:100%; height:min(720px, 78vh); border:0; border-radius:12px; background:#081226;
+        box-shadow:0 18px 40px rgba(0,0,0,.35);
+      }
+      .policies{ padding-top:3.6rem; }
+      .policy-grid{ display:grid; grid-template-columns:repeat(4, 1fr); gap:1rem; }
+      .policy-card{
+        border:1px solid var(--line-soft); border-top:2px solid var(--gold);
+        background:rgba(255,255,255,.02); padding:1.3rem 1.15rem 1.35rem; height:100%;
+      }
+      .policy-card h3{
+        font-family:var(--font-display); font-weight:400; font-size:1.28rem; color:var(--ivory);
+        margin:0 0 .5rem; letter-spacing:.01em;
+      }
+      .policy-card p{ margin:0; color:var(--muted); font-size:.95rem; }
+      .faq{ padding-top:2.2rem; }
+      .faq-list{ display:grid; grid-template-columns:1fr 1fr; gap:1rem 1.6rem; }
+      .faq-item{ border-top:1px solid var(--line-soft); padding-top:.9rem; }
+      .faq-item h3{ font-family:var(--font-body); font-weight:700; font-size:1.02rem; color:var(--ivory); margin:0 0 .4rem; }
+      .faq-item p{ margin:0; color:var(--muted); font-size:.96rem; }
+      .areas-more a.am-city{ text-decoration:none; }
+      .areas-more a.am-city:hover{ color:var(--gold-soft); }
+      .sec-head a{ color:var(--gold-soft); text-decoration:none; border-bottom:1px solid var(--gold-dim); }
+      .sec-head a:hover{ color:var(--ivory); }
+      .crumbs{ display:flex; flex-wrap:wrap; gap:.35rem .55rem; align-items:center; margin:0 0 1rem; font-size:.75rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); }
+      .crumbs a{ color:var(--gold-soft); text-decoration:none; }
+      .crumbs a:hover{ color:var(--ivory); }
+      .photo-row{ display:grid; grid-template-columns:1.35fr 1fr; gap:1rem; margin-top:2rem; }
+      .photo-row figure{ margin:0; }
+      .photo-row img{ width:100%; height:100%; object-fit:cover; aspect-ratio:16/10; border-radius:var(--radius); }
+      .photo-row figcaption{ color:var(--muted-2); font-size:.82rem; margin-top:.45rem; }
+      .prose a{ color:var(--gold-soft); text-decoration:none; border-bottom:1px solid var(--gold-dim); }
+      .prose a:hover{ color:var(--ivory); }
+      @media (max-width: 1020px){
+        .policy-grid{ grid-template-columns:1fr 1fr; }
+        .iq-panel{ grid-template-columns:1fr; }
+      }
+      @media (max-width: 640px){
+        .trust-in{ justify-content:flex-start; }
+        .trust-in span{ flex:1 1 100%; letter-spacing:.08em; font-size:.7rem; padding:.28rem 0; }
+        .trust-in span::after{ display:none; }
+        .trust-in span::before{ content:""; width:16px; height:1px; background:var(--gold); margin-right:.6rem; flex:none; }
+        .policy-grid, .faq-list, .photo-row{ grid-template-columns:1fr; }
+        .instant{ padding-top:1.7rem; }
+        .iq-panel{ padding:1.2rem 1.05rem 1.15rem; }
+        .policies{ padding-top:2.4rem; }
+      }
+
     </style>
   
   </head>
@@ -529,6 +611,87 @@
       </div>
     </section>
 
+<!-- ================= SPECIALTY ================= -->
+    <section id="specialty">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <p class="sec-tag">Specialty</p>
+          <h2>Airports, ports, FBOs, and event dates.</h2>
+          <p>The same chauffeurs, vehicles, and dispatch desk — with a page for each kind of movement.</p>
+        </div>
+        <div class="svc-list reveal">
+          <a class="svc-row" href="private-aviation-fbo-miami.html">
+            <span class="idx">01</span>
+            <div>
+              <h3>Private Aviation &amp; FBO</h3>
+              <p>Tail-number tracking and ramp coordination at OPF, FXE, MIA FBOs, and Boca Raton (BCT).</p>
+            </div>
+            <div class="price"><span>Private aviation</span><strong>Explore →</strong></div>
+          </a>
+          <a class="svc-row" href="fort-lauderdale-airport-car-service.html">
+            <span class="idx">02</span>
+            <div>
+              <h3>FLL &amp; PBI Car Service</h3>
+              <p>Meet and greet, flight tracking, and flat-rate transfers from Fort Lauderdale-Hollywood and Palm Beach International.</p>
+            </div>
+            <div class="price"><span>Airports</span><strong>Explore →</strong></div>
+          </a>
+          <a class="svc-row" href="cruise-port-car-service-miami.html">
+            <span class="idx">03</span>
+            <div>
+              <h3>Cruise Port Transfers</h3>
+              <p>Escalade ESV and Sprinter rides for PortMiami and Port Everglades, including airport-to-pier runs.</p>
+            </div>
+            <div class="price"><span>Ports</span><strong>Explore →</strong></div>
+          </a>
+          <a class="svc-row" href="miami-events-limo-service.html">
+            <span class="idx">04</span>
+            <div>
+              <h3>South Florida Events</h3>
+              <p>Chauffeur and Sprinter service for F1 Miami, Ultra, the Boat Show, and FIFA World Cup 2026.</p>
+            </div>
+            <div class="price"><span>Events</span><strong>Explore →</strong></div>
+          </a>
+          <a class="svc-row" href="art-basel-limo-service.html">
+            <span class="idx">05</span>
+            <div>
+              <h3>Art Basel Limo Service</h3>
+              <p>Miami Art Week, with fair-week rates published on that page.</p>
+            </div>
+            <div class="price"><span>Art Week</span><strong>Explore →</strong></div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+<!-- ================= SERVICE POLICIES ================= -->
+    <section class="policies" id="policies">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <p class="sec-tag">Service Policies</p>
+          <h2>What's included.</h2>
+          <p>The same four standards on every Blueprintle booking — airport, hourly, or point-to-point. Hourly rates are published on the <a href="fleet.html">fleet page</a>.</p>
+        </div>
+        <div class="policy-grid reveal">
+          <article class="policy-card">
+            <h3>Flight Tracking Included</h3>
+            <p>Live arrival monitoring on all airport pickups; chauffeur adjusts for early or delayed flights.</p>
+          </article>
+          <article class="policy-card">
+            <h3>Complimentary Wait Time</h3>
+            <p>45 minutes for domestic arrivals, 60 minutes for international arrivals, and 15 minutes for point-to-point pickups.</p>
+          </article>
+          <article class="policy-card">
+            <h3>Flexible Cancellation</h3>
+            <p>Complimentary changes or cancellation up to 24 hours before pickup (peak event dates confirmed at booking).</p>
+          </article>
+          <article class="policy-card">
+            <h3>Transparent Upfront Pricing</h3>
+            <p>Published hourly rates and flat-rate airport/transfer quotes confirmed before your trip.</p>
+          </article>
+        </div>
+      </div>
+    </section>
 <!-- ================= FOOTER ================= -->
     <footer>
       <div class="wrap">
@@ -553,7 +716,7 @@
             <h4>Reach Dispatch</h4>
             <a href="tel:+15616018721">+1 (561) 601-8721</a>
             <a href="mailto:info@blueprintle.com">info@blueprintle.com</a>
-            <a href="index.html">blueprintle.com</a>
+            <a href="/">blueprintle.com</a>
             <p>Fort Lauderdale, Florida<br />Open 24 hours, 7 days</p>
           </div>
         </div>
@@ -565,6 +728,16 @@
             <a href="black-car-service-miami-beach.html" style="display:inline-block;">Black Car Service in Miami Beach</a>
             <a href="miami-airport-car-service.html" style="display:inline-block;">Miami Airport Car Service</a>
             <a href="chauffeur-service-palm-beach.html" style="display:inline-block;">Chauffeur Service in Palm Beach</a>
+          </div>
+        </div>
+        <div class="footer-areas" style="border-top:1px solid var(--line-soft); padding-top:1.6rem; margin-bottom:1.6rem;">
+          <h4>Specialty</h4>
+          <div style="display:flex; flex-wrap:wrap; gap:.2rem 2rem;">
+            <a href="private-aviation-fbo-miami.html" style="display:inline-block;">Private Aviation &amp; FBO</a>
+            <a href="fort-lauderdale-airport-car-service.html" style="display:inline-block;">FLL &amp; PBI Airport Car Service</a>
+            <a href="cruise-port-car-service-miami.html" style="display:inline-block;">Cruise Port Transfers</a>
+            <a href="miami-events-limo-service.html" style="display:inline-block;">South Florida Events</a>
+            <a href="art-basel-limo-service.html" style="display:inline-block;">Art Basel Limo Service</a>
           </div>
         </div>
         <div class="footer-bottom">
