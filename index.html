@@ -27,7 +27,7 @@
     "url": "https://blueprintle.com/",
     "telephone": "+1-561-601-8721",
     "email": "info@blueprintle.com",
-    "description": "Limousine, black car and private chauffeur service with private protection and live dispatch — Miami, Fort Lauderdale and South Florida. Late-model fleet, hourly charters, airport transfers and multi-day programs.",
+    "description": "Limousine, black car and private chauffeur service with live dispatch — Miami, Fort Lauderdale and South Florida. Late-model fleet, hourly charters, airport transfers and multi-day programs. Private close protection is available upon request.",
     "priceRange": "$$",
     "address": {
       "@type": "PostalAddress",
@@ -173,6 +173,9 @@
       .hero .hero-tagline em{ font-style:normal; color:var(--gold); }
       .hero p.lede{ font-size:1.13rem; color:#d8dcea; max-width:34rem; margin:0 0 2.2rem; }
       .hero-ctas{ display:flex; flex-wrap:wrap; gap:.9rem; }
+      .hero-more{ margin:1.15rem 0 0; }
+      .hero-more a{ text-decoration:none; font-size:.74rem; font-weight:800; letter-spacing:.22em; text-transform:uppercase; color:var(--gold-soft); }
+      .hero-more a:hover{ color:var(--ivory); }
       .hero-facts{
         position:relative; z-index:2; border-top:1px solid var(--line-soft);
         display:grid; grid-template-columns:repeat(3, 1fr);
@@ -283,8 +286,8 @@
       .fleet{ background:linear-gradient(180deg, var(--navy-950), var(--navy-900)); }
       .fleet-grid{ display:grid; grid-template-columns:repeat(3, 1fr); gap:1.4rem; }
       .car-card{ background:var(--navy-850); border:1px solid var(--line-soft); border-radius:var(--radius); overflow:hidden; display:flex; flex-direction:column; }
-      .car-card .car-img{ aspect-ratio:16/10; overflow:hidden; }
-      .car-card .car-img img{ width:100%; height:100%; object-fit:cover; transition:transform .6s ease; }
+      .car-card .car-img{ aspect-ratio:16/10; overflow:hidden; position:relative; }
+      .car-card .car-img img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transition:transform .6s ease; }
       .car-card:hover .car-img img{ transform:scale(1.045); }
       .car-body{ padding:1.6rem 1.6rem 1.8rem; display:flex; flex-direction:column; gap:.4rem; flex:1; }
       .car-body h3{ margin:0; font-family:var(--font-display); font-weight:400; font-size:1.4rem; color:var(--ivory); }
@@ -392,6 +395,7 @@
         .hero-in{ padding-top:7.5rem; }
         .hero-bg img{ object-position:74% 58%; }
         .mobile-bar .btn{ font-size:.72rem; letter-spacing:.1em; padding:.8rem .5rem; white-space:nowrap; }
+        .hero-ctas .btn{ letter-spacing:.1em; padding:.85rem 1.05rem; }
         .hero-facts{ grid-template-columns:1fr; }
         .hero-fact{ padding:1rem 0; }
         .hero-fact + .hero-fact{ border-left:none; border-top:1px solid var(--line-soft); padding-left:0; }
@@ -425,6 +429,15 @@
 
       /* ---------- Fleet CTA ---------- */
       .fleet-cta{ display:flex; gap:.9rem; justify-content:center; flex-wrap:wrap; margin-top:2.2rem; }
+
+      /* ---------- Closing CTA ---------- */
+      .close-cta{ background:linear-gradient(180deg, var(--navy-900), var(--navy-950)); border-top:1px solid var(--line); }
+      .close-cta .sec-head{ margin-bottom:2.2rem; }
+      .close-cta .hero-ctas{ justify-content:center; }
+      #services .feature-note{ margin-top:1.6rem; max-width:42rem; }
+      footer .footer-bottom a{ display:inline; padding:0; color:var(--muted-2); }
+      footer .footer-bottom a:hover{ color:var(--gold-soft); }
+      footer .footer-bottom a[aria-current="page"]{ color:var(--gold-soft); }
 
       /* ---------- Contact ---------- */
       .contact-grid{ display:grid; grid-template-columns:1fr 1fr; gap:4rem; align-items:start; }
@@ -503,11 +516,13 @@
         <p class="hero-loc">Limo &amp; Black Car Service · Miami · Fort Lauderdale · Palm Beach</p>
         <h1>Miami &amp; Fort Lauderdale luxury limo, black car &amp; private chauffeur service</h1>
         <p class="hero-tagline">The ride is only<br />half the <em>job.</em></p>
-        <p class="lede">Blueprintle puts a professional chauffeur at the wheel, a protection specialist at your side, and a live dispatch desk behind both of them — one coordinated team for every mile you move.</p>
+        <p class="lede">Blueprintle puts a professional chauffeur at the wheel and a live dispatch desk behind them — one coordinated team for every mile you move.</p>
         <div class="hero-ctas">
-          <a class="btn btn-gold" href="booking.html">Request a Quote</a>
-          <a class="btn btn-ghost" href="/#areas">Service Areas</a>
+          <a class="btn btn-gold" href="booking.html">Get a Quote</a>
+          <a class="btn btn-ghost" href="tel:+15616018721">Call +1 (561) 601-8721</a>
+          <a class="btn btn-ghost" href="https://wa.me/15616018721" target="_blank" rel="noopener">WhatsApp</a>
         </div>
+        <p class="hero-more"><a href="#areas">Service Areas</a></p>
       </div>
       <div class="wrap">
         <div class="hero-facts">
@@ -532,8 +547,8 @@
       <div class="wrap trio-grid">
         <div class="trio-intro reveal">
           <p class="sec-tag">How Blueprintle Works</p>
-          <h2>Three disciplines.<br />One movement.</h2>
-          <p>Most car services sell you a vehicle and a driver. That is where their job ends — and where ours starts. Every Blueprintle booking is run like a small operation, with three roles working the same plan.</p>
+          <h2>The chauffeur<br />and the desk.</h2>
+          <p>Most car services sell you a vehicle and a driver. That is where their job ends — and where ours starts. Every Blueprintle booking is run like a small operation: a chauffeur and a live desk on the same plan.</p>
           <p class="big-line">You should never have to wonder where your car is, who is in it, or what happens next.</p>
         </div>
         <div class="trio-rows reveal">
@@ -547,53 +562,9 @@
           <div class="trio-row">
             <div class="num">02</div>
             <div>
-              <h3>The Protection</h3>
-              <p>Close-protection specialists who travel with you or ahead of you — advance work, venue checks, and a quiet presence that stays invisible until the second it matters.</p>
-            </div>
-          </div>
-          <div class="trio-row">
-            <div class="num">03</div>
-            <div>
               <h3>The Logistics Desk</h3>
               <p>A live dispatch team coordinating vehicles, flights, venues and timing in real time. Multi-car movements, last-minute changes, multi-city days — handled before you notice them.</p>
             </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-<!-- ================= PRIVATE PROTECTION ================= -->
-    <section class="feature" id="protection">
-      <div class="feature-grid">
-        <div class="feature-media">
-          <img src="images/embedded/index-2.webp" width="1920" height="1080" loading="lazy" decoding="async" alt="Close protection specialist in a suit with an earpiece standing beside a black vehicle" />
-        </div>
-        <div class="feature-body reveal">
-          <p class="sec-tag">Private Protection</p>
-          <h2>Transportation is easy.<br />Arriving safely is the craft.</h2>
-          <p>Blueprintle was built around clients who cannot afford to be exposed — public figures, executives, families, and the teams who move with them. Our protection work is woven into the transport itself, so security never looks like a production.</p>
-          <ul class="check-list">
-            <li>
-              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
-              <span>Licensed close-protection specialists, solo or full detail</span>
-            </li>
-            <li>
-              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
-              <span>Advance route planning and venue walk-throughs before you arrive</span>
-            </li>
-            <li>
-              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
-              <span>Coordinated multi-vehicle movements for principals and entourages</span>
-            </li>
-            <li>
-              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
-              <span>Multi-day and multi-city coverage, anywhere in the United States</span>
-            </li>
-          </ul>
-          <p class="feature-note"><strong>Absolute confidentiality.</strong> No client names, no photos, no exceptions. What happens in a Blueprintle vehicle stays in the vehicle.</p>
-          <div style="display:flex; flex-wrap:wrap; gap:.9rem;">
-            <a class="btn btn-gold" href="tel:+15616018721">Discuss a Detail — Call Us</a>
-            <a class="btn btn-ghost" href="services.html">See All Services</a>
           </div>
         </div>
       </div>
@@ -648,10 +619,112 @@
             </li>
           </ul>
           <div class="track-foot">
-            <div><span>Passengers</span><strong>4 + security</strong></div>
+            <div><span>Passengers</span><strong>4</strong></div>
             <div><span>Vehicles</span><strong>2-car movement</strong></div>
             <div><span>Dispatch</span><strong>Watching now</strong></div>
           </div>
+        </div>
+      </div>
+    </section>
+
+<!-- ================= SERVICES OVERVIEW ================= -->
+    <section id="services">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <p class="sec-tag">Services</p>
+          <h2>What the desk<br />actually runs.</h2>
+          <p>Most of our work is long-hour charter — a vehicle and chauffeur that stay with you for the day, the evening, or the whole tour.</p>
+        </div>
+        <div class="svc-list reveal">
+          <a class="svc-row" href="services.html">
+            <span class="idx">01</span>
+            <div>
+              <h3>Chauffeur &amp; Black Car</h3>
+              <p>A private chauffeur in a late-model SUV or Sprinter. The car shows up early and stays as long as the day runs — with live dispatch watching the trip.</p>
+            </div>
+            <div class="price"><span>From</span><strong>$145 / hr</strong></div>
+          </a>
+          <a class="svc-row" href="services.html">
+            <span class="idx">02</span>
+            <div>
+              <h3>Airport Transfers</h3>
+              <p>MIA, FLL, DJT and every FBO in between. Flight-tracked pickups, tarmac-side coordination, and a name board only if you want one.</p>
+            </div>
+            <div class="price"><span>Transfers</span><strong>Quoted flat</strong></div>
+          </a>
+          <a class="svc-row" href="services.html">
+            <span class="idx">03</span>
+            <div>
+              <h3>Hourly &amp; Full-Day Charters</h3>
+              <p>Your chauffeur on standby for meetings, dinners, and back-to-back stops. Full-day charters from $130/hr.</p>
+            </div>
+            <div class="price"><span>Hourly</span><strong>$145 / hr</strong></div>
+          </a>
+          <a class="svc-row" href="services.html">
+            <span class="idx">04</span>
+            <div>
+              <h3>Events &amp; Group Transportation</h3>
+              <p>Weddings, galas, and multi-vehicle movements, coordinated from the dispatch desk — no group size cap.</p>
+            </div>
+            <div class="price"><span>Multi-vehicle</span><strong>On request</strong></div>
+          </a>
+        </div>
+        <p class="feature-note reveal">Private close protection is available upon request. Licensed specialists, solo or full detail, can travel with the chauffeur when you ask.</p>
+        <div class="fleet-cta reveal">
+          <a class="btn btn-ghost" href="services.html">All Services</a>
+        </div>
+      </div>
+    </section>
+
+<!-- ================= FLEET & RATES ================= -->
+    <section class="fleet" id="fleet">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <p class="sec-tag">Fleet &amp; Rates</p>
+          <h2>Late-model metal,<br />published prices.</h2>
+          <p>Every vehicle in service is model year 2025 or newer, detailed before each booking. Rates are hourly with no surprises added later.</p>
+        </div>
+        <div class="fleet-grid">
+          <article class="car-card reveal">
+            <div class="car-img"><img src="images/embedded/fleet-1.webp" width="1024" height="601" loading="lazy" decoding="async" alt="Black Cadillac Escalade parked at a hotel entrance at night" /></div>
+            <div class="car-body">
+              <h3>SUV &amp; Escalade</h3>
+              <p class="car-sub">Cadillac Escalade and full-size luxury SUVs — the Blueprintle signature.</p>
+              <div class="car-meta">
+                <span><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Up to 6 guests</span>
+                <span><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>3-hour minimum</span>
+              </div>
+              <div class="car-price"><span class="from">Hourly</span><span class="amount">$145<small> /hr</small></span></div>
+            </div>
+          </article>
+          <article class="car-card reveal">
+            <div class="car-img"><img src="images/embedded/fleet-2.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="Black Mercedes-Benz Sprinter passenger van in dramatic light" /></div>
+            <div class="car-body">
+              <h3>Passenger Sprinter</h3>
+              <p class="car-sub">Mercedes-Benz Sprinter for groups that travel together — entourages, crews, families.</p>
+              <div class="car-meta">
+                <span><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Up to 14 guests</span>
+                <span><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>Ample luggage</span>
+              </div>
+              <div class="car-price"><span class="from">Hourly</span><span class="amount">$139<small> /hr</small></span></div>
+            </div>
+          </article>
+          <article class="car-card reveal">
+            <div class="car-img"><img src="images/embedded/fleet-3.webp" width="1280" height="920" loading="lazy" decoding="async" alt="Private cabin of a VIP Mercedes-Benz Sprinter with white leather captain chairs and ambient lighting" /></div>
+            <div class="car-body">
+              <h3>VIP Exclusive Sprinter</h3>
+              <p class="car-sub">The private-cabin Sprinter — captain seating, full privacy, configured for principals.</p>
+              <div class="car-meta">
+                <span><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>Captain seating</span>
+                <span><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Private cabin</span>
+              </div>
+              <div class="car-price"><span class="from">Hourly</span><span class="amount">$200<small> /hr</small></span></div>
+            </div>
+          </article>
+        </div>
+        <p class="fleet-note reveal">Full-day charters from <strong>$130/hr</strong>. Airport and private-aviation transfers are quoted flat. Peak-date pricing applies on major event dates (Art Basel, New Year's, Ultra, F1 Miami GP and more).</p>
+        <div class="fleet-cta reveal">
+          <a class="btn btn-gold" href="fleet.html">See Fleet &amp; Rates</a>
         </div>
       </div>
     </section>
@@ -697,6 +770,22 @@
       </div>
     </section>
 
+<!-- ================= CLOSING CTA ================= -->
+    <section class="close-cta" id="arrange">
+      <div class="wrap">
+        <div class="sec-head center reveal">
+          <p class="sec-tag">Dispatch</p>
+          <h2>Ready to arrange your ride.</h2>
+          <p>Quote the movement, call the desk, or send it on WhatsApp. Dispatch answers around the clock — open 24 hours, 7 days.</p>
+        </div>
+        <div class="hero-ctas reveal">
+          <a class="btn btn-gold" href="booking.html">Get a Quote</a>
+          <a class="btn btn-ghost" href="tel:+15616018721">Call 24/7 Dispatch</a>
+          <a class="btn btn-ghost" href="https://wa.me/15616018721" target="_blank" rel="noopener">WhatsApp</a>
+        </div>
+      </div>
+    </section>
+
 <!-- ================= FOOTER ================= -->
     <footer>
       <div class="wrap">
@@ -706,7 +795,7 @@
               <span class="wm-name">BLUE<b>PRINTLE</b></span>
               <span class="wm-sub">Service LLC</span>
             </a>
-            <p style="margin-top:1.2rem; max-width:22rem;">Chauffeur service, private protection and ground logistics — run from one dispatch desk in Fort Lauderdale, Florida.</p>
+            <p style="margin-top:1.2rem; max-width:22rem;">Chauffeur service and ground logistics — run from one dispatch desk in Fort Lauderdale, Florida.</p>
           </div>
           <div>
             <h4>Explore</h4>
@@ -721,7 +810,7 @@
             <h4>Reach Dispatch</h4>
             <a href="tel:+15616018721">+1 (561) 601-8721</a>
             <a href="mailto:info@blueprintle.com">info@blueprintle.com</a>
-            <a href="https://blueprintle.com" target="_blank" rel="noopener">blueprintle.com</a>
+            <a href="index.html">blueprintle.com</a>
             <p>Fort Lauderdale, Florida<br />Open 24 hours, 7 days</p>
           </div>
         </div>
@@ -737,7 +826,8 @@
         </div>
         <div class="footer-bottom">
           <span>© 2026 Blueprintle Service LLC. All rights reserved.</span>
-          <span>Chauffeur · Protection · Logistics</span>
+          <a href="privacy.html">Privacy Policy</a>
+          <span>Chauffeur · Logistics</span>
         </div>
       </div>
     </footer>
