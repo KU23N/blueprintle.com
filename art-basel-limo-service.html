@@ -30,48 +30,131 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-<script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "LocalBusiness",
-    "name": "Blueprintle Service LLC",
-    "url": "https://blueprintle.com/",
-    "telephone": "+1-561-601-8721",
-    "email": "info@blueprintle.com",
-    "description": "Limousine, black car and private chauffeur service with private protection and live dispatch — Miami, Fort Lauderdale and South Florida. Late-model fleet, hourly charters, airport transfers and multi-day programs.",
-    "priceRange": "$$",
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "Fort Lauderdale",
-      "addressRegion": "FL",
-      "addressCountry": "US"
-    },
-    "areaServed": [
-      "Miami",
-      "Fort Lauderdale",
-      "Miami Beach",
-      "Palm Beach",
-      "South Florida"
-    ],
-    "openingHoursSpecification": {
-      "@type": "OpeningHoursSpecification",
-      "dayOfWeek": [
-        "Monday",
-        "Tuesday",
-        "Wednesday",
-        "Thursday",
-        "Friday",
-        "Saturday",
-        "Sunday"
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LimousineService",
+      "@id": "https://blueprintle.com/#business",
+      "name": "Blueprintle Service LLC",
+      "url": "https://blueprintle.com/",
+      "image": "https://blueprintle.com/images/fleet/escalade-1.webp",
+      "telephone": "+1-561-601-8721",
+      "email": "info@blueprintle.com",
+      "description": "Art Basel limo service for Miami Art Week, Dec 2–6, 2026 — chauffeurs on standby between the Miami Beach Convention Center, satellite fairs and gallery nights, run by live dispatch.",
+      "priceRange": "$$",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Fort Lauderdale",
+        "addressRegion": "FL",
+        "addressCountry": "US"
+      },
+      "areaServed": [
+        "Miami Beach",
+        "Miami Beach Convention Center",
+        "Wynwood",
+        "Miami Design District",
+        "Miami",
+        "South Florida"
       ],
-      "opens": "00:00",
-      "closes": "23:59"
+      "openingHoursSpecification": {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday",
+          "Sunday"
+        ],
+        "opens": "00:00",
+        "closes": "23:59"
+      }
     },
-    "sameAs": [
-      "https://www.facebook.com/profile.php?id=61596696235657"
-    ]
-  }
-  </script>
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is flight tracking included?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Live arrival monitoring on all airport pickups; chauffeur adjusts for early or delayed flights."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What complimentary wait time is included?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "45 minutes for domestic arrivals, 60 minutes for international arrivals, and 15 minutes for point-to-point pickups."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the cancellation policy?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Complimentary changes or cancellation up to 24 hours before pickup (peak event dates confirmed at booking)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How is pricing confirmed?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Published hourly rates and flat-rate airport/transfer quotes confirmed before your trip."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "When is Art Basel Miami Beach 2026?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Art Basel Miami Beach runs December 2–6, 2026. Preview days are December 2–3. Fair-week dates fill early and are confirmed at booking."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What are the Art Basel week rates?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Fair-week rates for Dec 2–6, 2026 are $195 per hour for SUV and Escalade with a 3-hour minimum, $175 per hour for a full-day charter, $185 per hour for a Passenger Sprinter, and $275 per hour for a VIP Sprinter. Airport and point-to-point transfers are quoted flat."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is close protection included?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Close protection is available upon request. It is arranged with dispatch and is not part of a standard chauffeur booking."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://blueprintle.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Art Basel Limo Service",
+          "item": "https://blueprintle.com/art-basel-limo-service.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
         <link rel="stylesheet" href="/site.css" />
     <style>
           .hero h1{font-family:var(--font-display);font-weight:400;font-size:clamp(2.7rem,6.4vw,4.9rem);line-height:1.06;color:var(--ivory);margin:0 0 1.4rem;}
@@ -129,6 +212,11 @@
     <section class="page-top">
       <div class="wrap">
         <div class="sec-head reveal">
+          <nav class="crumbs" aria-label="Breadcrumb">
+            <a href="/">Home</a>
+            <span aria-hidden="true">/</span>
+            <span>Art Basel Limo Service</span>
+          </nav>
           <p class="sec-tag">Miami Beach · Art Basel · Dec 2–6, 2026</p>
           <h1>Art Basel Limo Service</h1>
           <p>For five days in December, the art world splits itself in two: the fair at the Miami Beach Convention Center on one side of the bay, and the satellite fairs, gallery programs and private viewings spread across Wynwood, the Design District and the mainland on the other. An Art Basel limo service has to work both sides at once — and absorb the road closures, valet queues and causeway traffic that come with the busiest week of Miami's year.</p>
@@ -212,16 +300,16 @@
           <img src="images/fleet/escalade-1.webp" alt="Cadillac Escalade chauffeur service during Art Basel week in Miami Beach" loading="lazy" />
         </div>
         <div class="feature-body reveal">
-          <p class="sec-tag">Private Protection</p>
+          <p class="sec-tag">Fair Week</p>
           <h2>High-value weeks deserve<br />a quieter standard.</h2>
-          <p>Fair week moves serious art and the people who buy it. For clients who want more than a driver, Blueprintle weaves licensed close protection into the transport itself — advance work at venues, a specialist travelling with you or ahead of you, and a presence that stays invisible until the second it matters.</p>
+          <p>Fair week moves serious art and the people who buy it. Blueprintle keeps the transport quiet: one chauffeur, one late-model vehicle, and a dispatch desk that sequences Convention Center closures, causeway traffic, and gallery nights without turning the curb into a scene.</p>
           <ul class="check-list">
             <li><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Advance route planning around Convention Center closures and fair-week roadworks</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Licensed close-protection specialists, solo or full detail, on request</span></li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Coordinated multi-vehicle movements for principals, artists and entourages</span></li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Standby positions chosen for discretion — close enough to matter, never on display</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Unmarked Escalade and Sprinter fleet, detailed before each booking</span></li>
           </ul>
-          <p class="feature-note"><strong>Absolute confidentiality.</strong> No client names, no photos, no exceptions — during fair week or any other week.</p>
+          <p class="feature-note"><strong>Absolute confidentiality.</strong> No client names, no photos, no exceptions — during fair week or any other week. Close protection is available upon request and is arranged with dispatch.</p>
           <div>
             <a class="btn btn-gold" href="booking.html">Get a Quote</a>
           </div>
@@ -249,6 +337,35 @@
       </div>
     </section>
 
+<!-- ================= SERVICE POLICIES ================= -->
+    <section class="policies" id="policies">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <p class="sec-tag">Service Policies</p>
+          <h2>What's included.</h2>
+          <p>The same four standards on every Blueprintle booking — airport, hourly, or point-to-point. Hourly rates are published on the <a href="fleet.html">fleet page</a>.</p>
+        </div>
+        <div class="policy-grid reveal">
+          <article class="policy-card">
+            <h3>Flight Tracking Included</h3>
+            <p>Live arrival monitoring on all airport pickups; chauffeur adjusts for early or delayed flights.</p>
+          </article>
+          <article class="policy-card">
+            <h3>Complimentary Wait Time</h3>
+            <p>45 minutes for domestic arrivals, 60 minutes for international arrivals, and 15 minutes for point-to-point pickups.</p>
+          </article>
+          <article class="policy-card">
+            <h3>Flexible Cancellation</h3>
+            <p>Complimentary changes or cancellation up to 24 hours before pickup (peak event dates confirmed at booking).</p>
+          </article>
+          <article class="policy-card">
+            <h3>Transparent Upfront Pricing</h3>
+            <p>Published hourly rates and flat-rate airport/transfer quotes confirmed before your trip.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <section>
       <div class="wrap">
         <div class="sec-head reveal">
@@ -271,6 +388,46 @@
             <h3>The mid-week arrival</h3>
             <p>A collector lands at MIA at four and is due at a viewing at six. Flight tracked, car at the curb on touchdown, luggage to the hotel by a second vehicle — the principal walks in on time.</p>
           </div>
+        </div>
+      </div>
+    </section>
+
+<!-- ================= FAQ ================= -->
+    <section class="faq" id="faq">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <p class="sec-tag">Questions</p>
+          <h2>Straight answers.</h2>
+        </div>
+        <div class="faq-list reveal">
+          <article class="faq-item">
+            <h3>Is flight tracking included?</h3>
+            <p>Live arrival monitoring on all airport pickups; chauffeur adjusts for early or delayed flights.</p>
+          </article>
+          <article class="faq-item">
+            <h3>What complimentary wait time is included?</h3>
+            <p>45 minutes for domestic arrivals, 60 minutes for international arrivals, and 15 minutes for point-to-point pickups.</p>
+          </article>
+          <article class="faq-item">
+            <h3>What is the cancellation policy?</h3>
+            <p>Complimentary changes or cancellation up to 24 hours before pickup (peak event dates confirmed at booking).</p>
+          </article>
+          <article class="faq-item">
+            <h3>How is pricing confirmed?</h3>
+            <p>Published hourly rates and flat-rate airport/transfer quotes confirmed before your trip.</p>
+          </article>
+          <article class="faq-item">
+            <h3>When is Art Basel Miami Beach 2026?</h3>
+            <p>Art Basel Miami Beach runs December 2–6, 2026. Preview days are December 2–3. Fair-week dates fill early and are confirmed at booking.</p>
+          </article>
+          <article class="faq-item">
+            <h3>What are the Art Basel week rates?</h3>
+            <p>Fair-week rates for Dec 2–6, 2026 are $195 per hour for SUV and Escalade with a 3-hour minimum, $175 per hour for a full-day charter, $185 per hour for a Passenger Sprinter, and $275 per hour for a VIP Sprinter. Airport and point-to-point transfers are quoted flat.</p>
+          </article>
+          <article class="faq-item">
+            <h3>Is close protection included?</h3>
+            <p>Close protection is available upon request. It is arranged with dispatch and is not part of a standard chauffeur booking.</p>
+          </article>
         </div>
       </div>
     </section>
@@ -319,7 +476,7 @@
             <span class="idx">05</span>
             <div>
               <h3>All Services</h3>
-              <p>The full Blueprintle menu — charters, private protection, groups and city tours.</p>
+              <p>The full Blueprintle menu — charters, airport transfers, groups and city tours.</p>
             </div>
             <div class="price"><span>Menu</span><strong>Explore →</strong></div>
           </a>
@@ -336,7 +493,7 @@
               <span class="wm-name">BLUE<b>PRINTLE</b></span>
               <span class="wm-sub">Service LLC</span>
             </a>
-            <p style="margin-top:1.2rem; max-width:22rem;">Chauffeur service, private protection and ground logistics — run from one dispatch desk in Fort Lauderdale, Florida.</p>
+            <p style="margin-top:1.2rem; max-width:22rem;">Chauffeur service and ground logistics — run from one dispatch desk in Fort Lauderdale, Florida.</p>
           </div>
           <div>
             <h4>Explore</h4>
@@ -368,7 +525,7 @@
         <div class="footer-bottom">
           <span>© 2026 Blueprintle Service LLC. All rights reserved.</span>
           <a href="privacy.html">Privacy Policy</a>
-          <span>Chauffeur · Protection · Logistics</span>
+          <span>Chauffeur · Logistics</span>
         </div>
       </div>
     </footer>
@@ -415,6 +572,7 @@
         }
       })();
     </script>
+<script src="/site.js" defer></script>
 <script data-goatcounter="https://blueprintleservice.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
   </body>
 </html>

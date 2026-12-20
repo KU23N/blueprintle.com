@@ -207,6 +207,13 @@ nav.main a.active::after{width:100%;}
 .contact-row strong{color:var(--paper);font-weight:600;text-align:right;}
 .contact-card .btn{margin-top:1.6rem;width:100%;}
 .contact-card .cc-note{color:var(--muted);font-size:.9rem;margin:1.2rem 0 0;}
+.contact-inquiry{margin-top:3.4rem;}
+.contact-inquiry .quote-form h2{margin-bottom:.45rem;}
+.contact-inquiry .quote-form > p{color:var(--muted);margin:0 0 1.4rem;}
+.contact-map{margin-top:1.4rem;}
+.contact-map a{color:var(--gold-soft);text-decoration:none;border-bottom:1px solid var(--gold-dim);font-weight:700;}
+.contact-map a:hover{color:var(--ivory);}
+.contact-inquiry .form-sent{display:none;}
 .form-sent.err{border-color:rgba(232,120,120,.55);color:#f2c1c1;}
 .form-actions .btn[disabled]{opacity:.55;cursor:wait;transform:none;}
 .hero h1{font-family:var(--font-display);font-weight:400;font-size:clamp(1.45rem,2.55vw,2.2rem);line-height:1.22;letter-spacing:.012em;color:var(--ivory);margin:0 0 .8rem;max-width:18em;}
@@ -252,7 +259,12 @@ nav.main a.active::after{width:100%;}
 #iqFrame iframe{width:100%;height:min(720px,78vh);border:0;border-radius:12px;background:#081226;box-shadow:0 18px 40px rgba(0,0,0,.35);}
 .policy-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;}
 .policy-card{border:1px solid var(--line-soft);border-top:2px solid var(--gold);background:rgba(255,255,255,.02);padding:1.3rem 1.15rem 1.35rem;height:100%;}
+.policy-card h3{font-family:var(--font-display);font-weight:400;font-size:1.28rem;color:var(--ivory);margin:0 0 .5rem;letter-spacing:.01em;}
 .policy-card p{margin:0;color:var(--muted);font-size:.95rem;}
+.policies{padding-top:3.6rem;}
+.faq{padding-top:2.2rem;}
+.sec-head a,.prose a{color:var(--gold-soft);text-decoration:none;border-bottom:1px solid var(--gold-dim);}
+.sec-head a:hover,.prose a:hover{color:var(--ivory);}
 .faq-list{display:grid;grid-template-columns:1fr 1fr;gap:1rem 1.6rem;}
 .faq-item{border-top:1px solid var(--line-soft);padding-top:.9rem;}
 .faq-item h3{font-family:var(--font-body);font-weight:700;font-size:1.02rem;color:var(--ivory);margin:0 0 .4rem;}
@@ -385,6 +397,8 @@ form.quote-form{padding:1.4rem;}
 .policy-grid,.faq-list,.photo-row{grid-template-columns:1fr;}
 .instant{padding-top:1.7rem;}
 .iq-panel{padding:1.2rem 1.05rem 1.15rem;}
+.policies{padding-top:2.4rem;}
+.contact-inquiry{margin-top:2.4rem;}
 .iq-fields .btn{letter-spacing:.08em;font-size:.72rem;padding-left:.7rem;padding-right:.7rem;white-space:nowrap;}
 #a2hs-bar{left:12px;right:12px;width:auto;top:78px;bottom:auto;}
 body.a2hs-open .hero-in{padding-top:var(--a2hs-offset,12.5rem);}
