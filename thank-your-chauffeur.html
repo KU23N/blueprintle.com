@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thank Your Chauffeur — Blueprintle Service LLC</title>
+<link rel="canonical" href="https://blueprintle.com/thank-your-chauffeur.html">
+<meta name="description" content="Leave an optional gratuity for your Blueprintle chauffeur. Secure checkout powered by Stripe.">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="styles.css">
+<style>
+  .tip { max-width: 520px; margin: 0 auto; text-align: center; padding: 56px 0 40px; }
+  .tip .mark { font-size: 15px; letter-spacing: 5px; text-transform: uppercase; color: var(--accent); }
+  .tip h1 { font-size: 34px; font-weight: normal; letter-spacing: 1px; margin: 18px 0 8px; }
+  .tip .who { color: var(--muted); font-size: 16px; letter-spacing: 1px; }
+  .tip .rule { width: 72px; border-top: 1px solid var(--accent); margin: 26px auto; }
+  .tip .lead { color: var(--muted); font-size: 16px; margin-bottom: 28px; }
+  .amounts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+  .amounts button { background: var(--panel); border: 1px solid var(--line); color: var(--text);
+    padding: 20px 10px; font-family: inherit; font-size: 24px; cursor: pointer; }
+  .amounts button:hover { border-color: var(--accent); }
+  .amounts button.on { border-color: var(--accent); color: var(--accent); background: var(--panel2); }
+  .custom { display: flex; align-items: center; gap: 10px; background: var(--panel);
+    border: 1px solid var(--line); padding: 6px 16px; margin-bottom: 22px; }
+  .custom.on { border-color: var(--accent); }
+  .custom span { color: var(--muted); font-size: 18px; }
+  .custom input { flex: 1; background: transparent; border: none; color: var(--text);
+    font-family: inherit; font-size: 20px; padding: 12px 0; width: 100%; }
+  .custom input:focus { outline: none; }
+  .tip .go { display: block; width: 100%; padding: 16px; font-size: 17px; }
+  .tip .go:disabled { opacity: .45; cursor: default; }
+  .tip .fine { color: var(--muted); font-size: 13px; margin-top: 24px; line-height: 1.7; }
+  .tip .msg { margin-top: 16px; font-size: 15px; display: none; }
+  .tip .msg.err { color: #e08a8a; display: block; }
+  .thanks { display: none; }
+  .thanks .big { font-size: 30px; margin: 18px 0 10px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="tip" id="tipBox">
+    <div class="mark">Blueprintle</div>
+    <h1>Thank Your Chauffeur</h1>
+    <p class="who" id="whoLine" hidden></p>
+    <div class="rule"></div>
+    <p class="lead">Gratuity is completely optional. If your chauffeur made
+      your trip, you can leave a tip below.</p>
+
+    <div class="amounts" id="amounts">
+      <button type="button" data-amt="20">$20</button>
+      <button type="button" data-amt="30">$30</button>
+      <button type="button" data-amt="40">$40</button>
+      <button type="button" data-amt="50">$50</button>
+    </div>
+    <div class="custom" id="customBox">
+      <span>$</span>
+      <input id="customAmt" type="number" inputmode="decimal" min="1" step="1"
+             placeholder="Or enter a custom amount" aria-label="Custom tip amount in dollars">
+    </div>
+
+    <button class="btn solid go" id="goBtn" type="button" disabled>Continue to Secure Payment</button>
+    <p class="msg err" id="msg"></p>
+
+    <p class="fine">Your chauffeur receives 100% of your tip, and Blueprintle
+      covers the card-processing fee.<br>
+      Secure checkout powered by Stripe. Apple Pay, Google Pay and other
+      eligible payment methods may appear in Stripe Checkout depending on
+      your device.</p>
+  </div>
+
+  <div class="tip thanks" id="thanksBox">
+    <div class="mark">Blueprintle</div>
+    <p class="big">Thank you.</p>
+    <div class="rule"></div>
+    <p class="lead">Your gratuity has been received and will go to your
+      chauffeur in full. We appreciate you riding with Blueprintle.</p>
+    <a class="btn" href="index.html">blueprintle.com</a>
+  </div>
+
+  <footer class="site">
+    <p>&copy; 2026 Blueprintle Service LLC &middot; Fort Lauderdale, Florida<br>
+    Customer Service 24/7 &middot; Call / Text <a href="tel:+15616018721">+1 (561) 601-8721</a></p>
+  </footer>
+</div>
+
+<script>
+/* ============================================================
+   STRIPE PAYMENT LINK — ONE "customers choose what to pay"
+   link is enough: the selected amount is passed to Stripe as
+   prefilled_amount (cents), so presets and custom amounts
+   both arrive pre-filled on Stripe Checkout. Create it in
+   the Stripe Dashboard on the web (Payments > Payment Links
+   > Customers choose what to pay); the iOS app cannot create
+   this link type. Until the URL is filled in, the page shows
+   a friendly "not active yet" message instead of redirecting.
+   ============================================================ */
+var PAYMENT_LINK = "https://buy.stripe.com/4gM4gz5iB3OU5VZ8un18c00";
+
+(function () {
+  var params = new URLSearchParams(location.search);
+  var driver = (params.get("driver") || "").trim().slice(0, 60);
+  var conf = (params.get("conf") || "").trim().slice(0, 40);
+
+  if (params.get("paid") === "1") {
+    document.getElementById("tipBox").style.display = "none";
+    document.getElementById("thanksBox").style.display = "block";
+    return;
+  }
+
+  if (driver || conf) {
+    var who = document.getElementById("whoLine");
+    who.textContent = [driver && ("Chauffeur: " + driver),
+                       conf && ("Trip: " + conf)].filter(Boolean).join("  •  ");
+    who.hidden = false;
+  }
+
+  var selected = null; // "20"|"30"|"40"|"50"|"custom"
+  var goBtn = document.getElementById("goBtn");
+  var msg = document.getElementById("msg");
+  var customBox = document.getElementById("customBox");
+  var customAmt = document.getElementById("customAmt");
+  var buttons = document.querySelectorAll("#amounts button");
+
+  function refresh() {
+    buttons.forEach(function (b) {
+      b.classList.toggle("on", b.dataset.amt === selected);
+    });
+    customBox.classList.toggle("on", selected === "custom");
+    var ok = selected && (selected !== "custom" ||
+             (parseFloat(customAmt.value) >= 1));
+    goBtn.disabled = !ok;
+    msg.style.display = "none";
+  }
+
+  buttons.forEach(function (b) {
+    b.addEventListener("click", function () {
+      selected = b.dataset.amt;
+      customAmt.value = "";
+      refresh();
+    });
+  });
+  customAmt.addEventListener("input", function () {
+    selected = customAmt.value ? "custom" : null;
+    refresh();
+  });
+
+  goBtn.addEventListener("click", function () {
+    var url = PAYMENT_LINK;
+    if (!url) {
+      msg.textContent = "Online tipping is not active yet — please ask " +
+        "your chauffeur, or call/text +1 (561) 601-8721. Thank you!";
+      msg.style.display = "block";
+      return;
+    }
+    /* Attribution: Stripe stores client_reference_id on the checkout
+       session, so each tip can be matched to chauffeur + trip. */
+    var ref = [driver, conf].filter(Boolean).join("_")
+      .replace(/[^A-Za-z0-9_-]/g, "-").slice(0, 200);
+    var dollars = selected === "custom"
+      ? parseFloat(customAmt.value) : parseFloat(selected);
+    var cents = Math.round(dollars * 100);
+    var sep = url.indexOf("?") === -1 ? "?" : "&";
+    location.href = url + sep + "prefilled_amount=" + cents +
+      (ref ? "&client_reference_id=" + encodeURIComponent(ref) : "");
+  });
+
+  refresh();
+})();
+</script>
+<script data-goatcounter="https://blueprintleservice.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
